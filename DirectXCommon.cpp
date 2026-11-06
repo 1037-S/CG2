@@ -1,14 +1,19 @@
 #include "DirectXCommon.h"
+#include <format>
 #include <cassert>
 
 #pragma comment(lib,"d3d12.lib")
 #pragma comment(lib,"dxgi.lib")
 
+// 文字列変換用ヘルパー関数（mainから移植または共通化）
+extern std::string ConvertString(const std::wstring& str);
+
+
 void DirectXCommon::Initialize()
 {
 
 	DeviceInitialize();
-	
+
 	CommandInitialize();
 }
 
@@ -35,7 +40,7 @@ void DirectXCommon::DeviceInitialize()
 	// デバイスの生成がうまくいかなかったので起動できない
 	assert(device != nullptr);
 	// 初期化完了のログを出す
-	Log("Complete create D3D12Device!!!\n");
+	Logger::Log("Complete create D3D12Device!!!\n");
 
 }
 

@@ -83,19 +83,19 @@ std::string ConvertString(const std::wstring& str) {
 	return result;
 }
 
-void Log(const std::string& message) {
-	OutputDebugStringA(message.c_str());
-}
-
-void Log(const std::wstring& message) {
-	Log(ConvertString(message));
-}
-
-
-void Log(std::ostream& os, const std::string& message) {
-	os << message << std::endl;
-	OutputDebugStringA(message.c_str());
-}
+//void Log(const std::string& message) {
+//	OutputDebugStringA(message.c_str());
+//}
+//
+//void Log(const std::wstring& message) {
+//	Log(ConvertString(message));
+//}
+//
+//
+//void Log(std::ostream& os, const std::string& message) {
+//	os << message << std::endl;
+//	OutputDebugStringA(message.c_str());
+//}
 
 static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception) {
 	// 中身はこれから埋める
@@ -138,7 +138,7 @@ IDxcBlob* CompileShader(
 
 	// 1. hlslファイルを読む
 	// これからシェーダーをCompileする旨をログに出す
-	Log(std::format(L"Begin CompileShader, path:{},profale:{}\n", filePath, profile));
+	Logger::Log(std::format(L"Begin CompileShader, path:{},profale:{}\n", filePath, profile));
 	// hlslファイルを読む
 	IDxcBlobEncoding* shaderSource = nullptr;
 	HRESULT hr = dxcUtils->LoadFile(filePath.c_str(), nullptr, &shaderSource);
@@ -177,7 +177,7 @@ IDxcBlob* CompileShader(
 	IDxcBlobUtf8* shaderError = nullptr;
 	shaderResult->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&shaderError), nullptr);
 	if (shaderError != nullptr && shaderError->GetStringLength() != 0) {
-		Log(shaderError->GetStringPointer());
+		Logger::Log(shaderError->GetStringPointer());
 		// 警告・エラーダメゼッタイ
 		assert(false);
 	}
@@ -186,7 +186,7 @@ IDxcBlob* CompileShader(
 	hr = shaderResult->GetOutput(DXC_OUT_OBJECT, IID_PPV_ARGS(&shaderBlob), nullptr);
 	assert(SUCCEEDED(hr));
 	// 成功したログを出す
-	Log(ConvertString(std::format(L"Compile Succeeded,path:{},profaile:{}\n", filePath, profile)));
+	Logger::Log(ConvertString(std::format(L"Compile Succeeded,path:{},profaile:{}\n", filePath, profile)));
 	// もう使わないリソースを解放
 	shaderSource->Release();
 	shaderResult->Release();
@@ -210,7 +210,7 @@ Rotate rotareMatrix;
 Transform transform{
 	{1.0f,1.0f,1.0f},
 	{0.0f,0.0f,0.0f},
-	{0.0f,0.0f,0.0f},
+	{0.0f,0.0f,0.0f}
 };
 Transform transformSprite{
 	{1.0f,1.0f,1.0f},
@@ -854,21 +854,21 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	WinApp* winApp = nullptr;
 	DirectXCommon* dxCommon = nullptr;
 
-#ifdef _DEBUG
-	Microsoft::WRL::ComPtr<ID3D12Debug1> debugController = nullptr;
-	if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
-	{
-		// デバッグレイヤー
-		debugController->EnableDebugLayer();
-		// さらにGPU側でもチェックを行うようにする
-		debugController->SetEnableGPUBasedValidation(TRUE);
-	}
-#endif // _DEBUG
+	#ifdef _DEBUG
+		Microsoft::WRL::ComPtr<ID3D12Debug1> debugController = nullptr;
+		if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debugController))))
+		{
+			// デバッグレイヤー
+			debugController->EnableDebugLayer();
+			// さらにGPU側でもチェックを行うようにする
+			debugController->SetEnableGPUBasedValidation(TRUE);
+		}
+	#endif // _DEBUG
 
-	////ウィンドウを表示する
-	//ShowWindow(hwnd, SW_SHOW);
+		////ウィンドウを表示する
+		//ShowWindow(hwnd, SW_SHOW);
 
-	// WindowsAPIの初期化
+		// WindowsAPIの初期化
 	winApp = new WinApp();
 	winApp->Initialize();
 
@@ -879,7 +879,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	// 変数から型を推論してくれる
 	int enemyHp = 100;
 	int texturePath = 0;
-	Log(std::format("enemyHp:{},texturePath:{}\n", enemyHp, texturePath));
+	Logger::Log(std::format("enemyHp:{},texturePath:{}\n", enemyHp, texturePath));
 
 	// string->wstring
 	//std::wstring ConvertString(const std::string& str);
@@ -916,7 +916,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			std::string adapterName = ConvertString(adapterDesc.Description);
 
 			// 採用したアダプタの情報をログに出力。wstringのほうなので注意
-			Log(logStream, std::format("Use Adapater:{}\n", adapterName));
+			Logger::Log(logStream, std::format("Use Adapater:{}\n", adapterName));
 			break;
 		}
 		// ソフトウェアアダプタの場合は見なかったことにする
@@ -940,14 +940,14 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		if (SUCCEEDED(hr)) {
 
 			// 生成できたのでログ出力を行ってループを抜ける
-			Log(logStream, std::format("FatureLevel:{}\n", featureLevelStrings[i]));
+			Logger::Log(logStream, std::format("FatureLevel:{}\n", featureLevelStrings[i]));
 			break;
 		}
 	}
 	// デバイスの生成がうまくいかなかったので起動できない
 	assert(device != nullptr);
 	// 初期化完了のログを出す
-	Log("Complete create D3D12Device!!!\n");
+	Logger::Log("Complete create D3D12Device!!!\n");
 #ifdef _DEBUG
 	Microsoft::WRL::ComPtr<ID3D12InfoQueue> infoQueue = nullptr;
 	if (SUCCEEDED(device->QueryInterface(IID_PPV_ARGS(&infoQueue))))
@@ -1011,11 +1011,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD; // モニタに移したら、中身を破棄
 	// コマンドキュー、ウィンドハンドル、設定を渡して生成する
 	hr = dxgiFactory->CreateSwapChainForHwnd(
-		commandQueue.Get(), 
+		commandQueue.Get(),
 		winApp->GetHwnd(),
-		&swapChainDesc, 
-		nullptr, 
-		nullptr, 
+		&swapChainDesc,
+		nullptr,
+		nullptr,
 		reinterpret_cast<IDXGISwapChain1**>(swapChain.GetAddressOf())
 	);
 	assert(SUCCEEDED(hr));
@@ -1159,7 +1159,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	descriptionRootSignature.pParameters = rootParameters;	// ルートパラメータ配列へのポインタ
 	descriptionRootSignature.NumParameters = _countof(rootParameters); // 配列の長さ
 
-	
+
 	rootParameters[2].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE; // DescriptorTableを使う
 	rootParameters[2].ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL; // PixelShaderで使う
 	rootParameters[2].DescriptorTable.pDescriptorRanges = descriptorRange; // tableの中身の配列を指定
@@ -1189,7 +1189,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		D3D_ROOT_SIGNATURE_VERSION_1, &signatureBlob, &errorBlob);
 	if (FAILED(hr))
 	{
-		Log(reinterpret_cast<char*>(errorBlob->GetBufferPointer()));
+		Logger::Log(reinterpret_cast<char*>(errorBlob->GetBufferPointer()));
 		assert(false);
 	}
 	// バイナリを元に生成
@@ -1699,7 +1699,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	IMGUI_CHECKVERSION();
 	ImGui::CreateContext();
 	ImGui::StyleColorsDark();
-	ImGui_ImplWin32_Init(hwnd);
+	ImGui_ImplWin32_Init(winApp->GetHwnd());
 	ImGui_ImplDX12_Init(device.Get(),
 		swapChainDesc.BufferCount,
 		rtvDesc.Format,
@@ -1712,12 +1712,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 #endif // USE_IMGUI
 
-	
+
 
 	// ウィンドウの×ボタンが押されるまでのループ
 	while (true) {
 		// windowにメッセージが来てたら最優先で処理させる
-		
+
 		// Windowsのメッセージの処理
 		if (winApp->ProcessMessage())
 		{
@@ -1786,12 +1786,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 			for (uint32_t index = 0; index < kNumInstance; ++index)
 			{
-				Matrix4x4 worldMatrix = 
+				Matrix4x4 worldMatrix =
 					wm4.MakeAffineMatrix(
 						transforms[index].scale,
 						transforms[index].rotate,
 						transforms[index].translate);
-				Matrix4x4 worldViewPortMatrix = m4.Multiply(worldMatrix,viewProjectionMatrix);
+				Matrix4x4 worldViewPortMatrix = m4.Multiply(worldMatrix, viewProjectionMatrix);
 				instancingData[index].WVP = worldViewPortMatrix;
 				instancingData[index].World = worldMatrix;
 			}
@@ -1902,16 +1902,16 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			commandList->SetGraphicsRootConstantBufferView(3, lightResource->GetGPUVirtualAddress());
 			// SRVのDescriptorTableの先頭を設定。2はrootParameter[2]である
 			commandList->SetGraphicsRootDescriptorTable(2, !useMonsterBall ? textureSrvHandleGPU : textureSrvHandleGPU2);
-			
-			
-			
+
+
+
 			// 描画!(DrawCall/ドローコール)。3頂点で1つのインスタンス。インスタンスについてはまた今度
 			//commandList->DrawInstanced(startIndex, 1, 0, 0);
 			//commandList->DrawIndexedInstanced(startIndex, 1, 0, 0, 0);
 
 			// instancing用のDataを読むためにStructuredBufferのSRVを設定
 			commandList->SetGraphicsRootDescriptorTable(1, instancingHardleGPU);
-	
+
 			//commandList->DrawInstanced(UINT(modelData.vertices.size()), 1, 0, 0);
 
 			commandList->DrawInstanced(UINT(modelData.vertices.size()), kNumInstance, 0, 0);

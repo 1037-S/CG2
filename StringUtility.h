@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <Windows.h>
 
 // 文字コードユーティリティ
 namespace StringUtility {
