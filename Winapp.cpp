@@ -30,7 +30,7 @@ LRESULT CALLBACK WinApp::WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 
 void WinApp::Initialize()
 {
-
+	timeBeginPeriod(1); // タイマーの精度を1msに設定
 	
 
 	HRESULT hr = CoInitializeEx(0, COINIT_MULTITHREADED);

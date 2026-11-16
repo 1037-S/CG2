@@ -614,7 +614,7 @@ void DirectXCommon::PostDraw()
 	hr = commandList->Close();
 	assert(SUCCEEDED(hr));
 
-	updateFixFPS();
+	
 
 	// GPUにコマンドリストの実行を行わせる
 	ComPtr <ID3D12CommandList> commandLists[] = { commandList.Get() };
@@ -635,6 +635,9 @@ void DirectXCommon::PostDraw()
 		// イベント待つ
 		WaitForSingleObject(fenceEvent, INFINITE);
 	}
+
+	updateFixFPS();
+
 	// 次のフレーム用のコマンドリストを準備
 	hr = commandAllocator->Reset();
 	assert(SUCCEEDED(hr));
@@ -659,7 +662,7 @@ void DirectXCommon::updateFixFPS()
 	std::chrono::microseconds elapsed = 
 		std::chrono::duration_cast<std::chrono::microseconds>(now - reference_);
 	// 1/60秒(より短い時間)経過していない場合
-	if (elapsed < kMinTime)
+	if (elapsed < kMinCheckTime)
 	{
 		// 1/60秒経過するまでびしぃうなスリープを繰り返す
 		while (std::chrono::steady_clock::now() - reference_ < kMinTime)

@@ -2,6 +2,8 @@
 #include <windows.h>
 #include <cstdint>
 
+#pragma comment(lib,"winmm.lib") // timeGetTimeを使うために必要
+
 
 
 // WindowsAPI
