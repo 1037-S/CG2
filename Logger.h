@@ -15,9 +15,4 @@ namespace Logger {
 	void Log(const wstring& message);
 	void Log(ostream& os, const string& message);
 };
-//class Logger
-//{
-//public:
-//private:
-//};
 
