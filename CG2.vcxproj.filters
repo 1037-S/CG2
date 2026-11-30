@@ -133,10 +133,10 @@
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClCompile>
     <ClCompile Include="Functions\Matrix4x4\Matrix4x4Function.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
     <ClCompile Include="Functions\Matrix3x3\Matrix3x3Function.cpp">
-      <Filter>ソース ファイル</Filter>
+      <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -234,10 +234,10 @@
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClInclude>
     <ClInclude Include="Functions\Matrix4x4\Matrix4x4Function.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="Functions\Matrix3x3\Matrix3x3Function.h">
-      <Filter>ヘッダー ファイル</Filter>
+      <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
