@@ -23,11 +23,10 @@
 #include <sstream>
 #include <wrl.h>
 #include "OBJECT.h"
-#include "WVP.h"
-#include "WM4.h"
-#include "M4.h"
-#include "MM.h"
-#include "RTT.h"
+#include "Matrix4x4Function.h"
+#include "MakeAffineMatrixFanction.h"
+#include "RotateFunction.h"
+#include "WorldMatrixFunction.h"
 #include "DebugCamera.h"
 #include "Spheres.h"
 #include "ResourceObject.h"
@@ -202,10 +201,10 @@ static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception) {
 //	Vector3 translate;
 //};
 
-WorldM4 wm4;
-Matrix4 m4;
-MakeMatrix makeMatrix;
-Rotate rotareMatrix;
+WorldMatrixFunction wm4;
+Matrix4x4Function m4;
+MakeAffineMatrixFanction makeMatrix;
+RotateFunction rotareMatrix;
 
 Transform transformObject{
 	{1.0f,1.0f,1.0f},
@@ -1652,7 +1651,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	directionalLightData->intensity = 1.0f;
 
 	// WVP用のリソースを作る。Matrix4x4 1つ分のサイズを用意する
-	WVP wvp{};
+	WorldMatrixFunction wvp{};
 	Microsoft::WRL::ComPtr<ID3D12Resource> wvpResource = dxCommon->CreateBufferResouce(sizeof(TransformationMatrix));
 	// データを書き込む
 	TransformationMatrix* wvpData = nullptr;
@@ -1770,7 +1769,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			// sprite用のWorldViewProjectionMatrixを作る
 			Matrix4x4 worldMatrixSprite = wm4.MakeAffineMatrix(transformSprite.scale, transformSprite.rotate, transformSprite.translate);
 			Matrix4x4 viewMatrixSprite = m4.Inverse(cameraMatrix);
-			Matrix4x4 ProjectionMatrixSprite = wvp.MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::kClientWidth), float(WinApp::kClientHeight), 0.1f, 100.0f);
+			Matrix4x4 ProjectionMatrixSprite = wm4.MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::kClientWidth), float(WinApp::kClientHeight), 0.1f, 100.0f);
 			// wvpMatrixを作る
 			Matrix4x4 worldViewProjectionMatrixSprite = m4.Multiply(worldMatrixSprite, m4.Multiply(viewMatrixSprite, ProjectionMatrixSprite));
 			transformationMatrixDataSprite->WVP = worldViewProjectionMatrixSprite;

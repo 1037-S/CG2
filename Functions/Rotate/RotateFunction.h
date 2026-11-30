@@ -1,12 +1,12 @@
 #pragma once
 #include "OBJECT.h"
-#include "M4.h"
+#include "Matrix4x4Function.h"
 #include <cmath>
 
-class Rotate {
+class RotateFunction {
 public:
 
-	~Rotate();
+	~RotateFunction();
 
 	// 1.X軸回転行列
 	Matrix4x4 MakeRotateXMatrix(float radian);
@@ -17,9 +17,9 @@ public:
 	// 3.Z軸回転行列
 	Matrix4x4 MakeRotateZMatrix(float radian);
 
+	void MakeRoyateXYZMatrix();
 	// 4.2次元回転行列
 	Matrix3x3 MakeRotateMatrix(float radian);
-	void Update();
 
 	void SetRotate(const Vector3& rotate3) { rotate3_ = rotate3; }
 	const Matrix4x4& GetRotateXYZMatrix() const { return rotateXYZMatrix_; }
@@ -27,7 +27,7 @@ public:
 	const Matrix3x3& GetRotateMatrix() const { return rotateMatrix_; }
 
 private:
-	Matrix4 m4_;
+	Matrix4x4Function m4_;
 
 	Vector3 rotate3_;
 	Vector2 rotate2_;

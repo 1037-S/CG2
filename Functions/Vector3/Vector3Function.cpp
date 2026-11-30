@@ -1,10 +1,10 @@
-#include "V3M.h"
+#include "Vector3Function.h"
 #include <cmath>
 
-Vector3Mas::~Vector3Mas() {}
+Vector3Function::~Vector3Function() {}
 
 // 加算
-Vector3 Vector3Mas::Add(const Vector3& v1, const Vector3& v2) {
+Vector3 Vector3Function::Add(const Vector3& v1, const Vector3& v2) {
 	Vector3 result = {};
 
 	result.x = v1.x + v2.x;
@@ -15,7 +15,7 @@ Vector3 Vector3Mas::Add(const Vector3& v1, const Vector3& v2) {
 }
 
 // 減算
-Vector3 Vector3Mas::Subtract(const Vector3& v1, const Vector3& v2) {
+Vector3 Vector3Function::Subtract(const Vector3& v1, const Vector3& v2) {
 	Vector3 result = {};
 
 	result.x = v1.x - v2.x;
@@ -26,7 +26,7 @@ Vector3 Vector3Mas::Subtract(const Vector3& v1, const Vector3& v2) {
 }
 
 // スカラー倍
-Vector3 Vector3Mas::Multiply(float scalar, const Vector3& v) {
+Vector3 Vector3Function::Multiply(float scalar, const Vector3& v) {
 	Vector3 result = {};
 
 	result.x = scalar * v.x;
@@ -36,7 +36,7 @@ Vector3 Vector3Mas::Multiply(float scalar, const Vector3& v) {
 	return result;
 }
 // 内積
-float Vector3Mas::Dot(const Vector3& v1, const Vector3& v2) {
+float Vector3Function::Dot(const Vector3& v1, const Vector3& v2) {
 	float result = {};
 
 	result = v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
@@ -44,7 +44,7 @@ float Vector3Mas::Dot(const Vector3& v1, const Vector3& v2) {
 	return result;
 }
 // 長さ(ノルム)
-float Vector3Mas::Length(const Vector3& v) {
+float Vector3Function::Length(const Vector3& v) {
 	float result = {};
 
 	result = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
@@ -52,7 +52,7 @@ float Vector3Mas::Length(const Vector3& v) {
 	return result;
 }
 // 正規化
-Vector3 Vector3Mas::Normalize(const Vector3& v) {
+Vector3 Vector3Function::Normalize(const Vector3& v) {
 	Vector3 result = {};
 
 	float len = Length(v);
@@ -64,6 +64,17 @@ Vector3 Vector3Mas::Normalize(const Vector3& v) {
 	result.x = v.x / len;
 	result.y = v.y / len;
 	result.z = v.z / len;
+
+	return result;
+}
+
+Vector3 Vector3Function::Closs(const Vector3& v1, const Vector3& v2)
+{
+	Vector3 result = {};
+
+	result.x = (v1.y * v2.z - v1.z * v2.y);
+	result.y = (v1.z * v2.x - v1.x * v2.z);
+	result.z = (v1.x * v2.y - v1.y * v2.x);
 
 	return result;
 }

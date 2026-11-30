@@ -77,7 +77,7 @@ void DebugCamera::Update()
 		
 		const float speed = 0.01f;
 		Vector3 move = { speed,0,0 };
-		matRotDelta = rtt_.MakeRotateXMatrix(move.x);
+		matRotDelta = rotateF_.MakeRotateXMatrix(move.x);
 		
 	
 	}
@@ -85,7 +85,7 @@ void DebugCamera::Update()
 	{
 		const float speed = 0.01f;
 		Vector3 move = { speed,0,0 };
-		matRotDelta =  rtt_.MakeRotateXMatrix(-move.x);
+		matRotDelta =  rotateF_.MakeRotateXMatrix(-move.x);
 		
 
 		
@@ -95,7 +95,7 @@ void DebugCamera::Update()
 		const float speed = 0.01f;
 		Vector3 move = { 0,speed,0 };
 		
-		matRotDelta = rtt_.MakeRotateYMatrix(-move.y);
+		matRotDelta = rotateF_.MakeRotateYMatrix(-move.y);
 		
 	
 	}
@@ -104,7 +104,7 @@ void DebugCamera::Update()
 		const float speed = 0.01f;
 		Vector3 move = { 0,speed,0 };
 		
-		matRotDelta =  rtt_.MakeRotateYMatrix(move.y);
+		matRotDelta =  rotateF_.MakeRotateYMatrix(move.y);
 		
 
 		
@@ -114,7 +114,7 @@ void DebugCamera::Update()
 		const float speed = 0.01f;
 		Vector3 move = { 0,0,speed };
 		
-		matRotDelta = rtt_.MakeRotateZMatrix(move.z);
+		matRotDelta = rotateF_.MakeRotateZMatrix(move.z);
 
 		
 	}
@@ -123,7 +123,7 @@ void DebugCamera::Update()
 		const float speed = 0.01f;
 		Vector3 move = { 0,0,speed };
 		
-		matRotDelta =rtt_.MakeRotateZMatrix(-move.z);
+		matRotDelta =rotateF_.MakeRotateZMatrix(-move.z);
 
 		
 	}
@@ -136,7 +136,7 @@ void DebugCamera::Update()
 	matRot_ = matrix4_.Multiply(matRot_, matRotDelta);
 	worldMatrix_ = matrix4_.Multiply( matTranslation_, matRot_);
 	viewMatrix_ = matrix4_.Inverse(worldMatrix_);
-	projectionMatrix_ = rpv2_.MakePerspectiveFovMatrix(0.45f, float(kWindowWidth) / float(kWindowHeight), 0.1f, 100.0f);
+	projectionMatrix_ = matrix4_.MakePerspectiveFovMatrix(0.45f, float(kWindowWidth) / float(kWindowHeight), 0.1f, 100.0f);
 
 	viewProjectionMatrix_ = matrix4_.Multiply(viewMatrix_, projectionMatrix_);
 	//viewPortMatrix_ = rpv2_.MakeViewportMatrix(0, 0, float(kWindowWidth), float(kWindowHeight), 0.0f, 1.0f);

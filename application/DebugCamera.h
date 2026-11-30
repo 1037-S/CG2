@@ -1,10 +1,10 @@
 #pragma once
 #include "OBJECT.h"
-#include "M4.h"
-#include "MM.h"
-#include "WM4.h"
-#include "RTT.h"
-#include "RPV2.h"
+#include "Matrix4x4Function.h"
+#include "MakeAffineMatrixFanction.h"
+#include "WorldMatrixFunction.h"
+#include "RotateFunction.h"
+
 #include "Input.h"
 
 class DebugCamera
@@ -21,11 +21,11 @@ public:
 private:
 	Input* input_ = nullptr;
 
-	Matrix4 matrix4_;
-	MakeMatrix MM_;
-	WorldM4 wm4_;
-	Rotate rtt_;
-	RPV2 rpv2_;
+	Matrix4x4Function matrix4_;
+	MakeAffineMatrixFanction MM_;
+	WorldMatrixFunction worldMatrixF_;
+	RotateFunction rotateF_;
+	
 
 	
 	Matrix4x4 matRot_ ;

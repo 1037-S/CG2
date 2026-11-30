@@ -1,7 +1,7 @@
 #pragma once
-#include "V3M.h"
-#include "M4.h"
-#include "Polygon.h"
+#include "OBJECT.h"
+#include "Vector3Function.h"
+#include "Matrix4x4Function.h"
 #include <cmath>
 
 struct Sphere // 球

@@ -1,9 +1,9 @@
-#include "RTT.h"
+#include "RotateFunction.h"
 
-Rotate::~Rotate()
+RotateFunction::~RotateFunction()
 {}
 // 1.X軸回転行列
-Matrix4x4 Rotate::MakeRotateXMatrix(float radian) {
+Matrix4x4 RotateFunction::MakeRotateXMatrix(float radian) {
 	Matrix4x4 result{};
 
 	result.m[0][0] = 1.0f;
@@ -16,7 +16,7 @@ Matrix4x4 Rotate::MakeRotateXMatrix(float radian) {
 	return result;
 }
 // 2.Y軸回転行列
-Matrix4x4 Rotate::MakeRotateYMatrix(float radian) {
+Matrix4x4 RotateFunction::MakeRotateYMatrix(float radian) {
 	Matrix4x4 result{};
 
 	result.m[0][0] = std::cos(radian);
@@ -29,7 +29,7 @@ Matrix4x4 Rotate::MakeRotateYMatrix(float radian) {
 	return result;
 }
 // 3.Z軸回転行列
-Matrix4x4 Rotate::MakeRotateZMatrix(float radian) {
+Matrix4x4 RotateFunction::MakeRotateZMatrix(float radian) {
 	Matrix4x4 result{};
 
 	result.m[0][0] = std::cos(radian);
@@ -42,7 +42,7 @@ Matrix4x4 Rotate::MakeRotateZMatrix(float radian) {
 	return result;
 }
 
-Matrix3x3 Rotate::MakeRotateMatrix(float radian)
+Matrix3x3 RotateFunction::MakeRotateMatrix(float radian)
 {
 	Matrix3x3 result = {};
 
@@ -54,7 +54,7 @@ Matrix3x3 Rotate::MakeRotateMatrix(float radian)
 
 	return result;
 }
-void Rotate::Update() {
+void RotateFunction::MakeRoyateXYZMatrix() {
 	rotateMatrixX_ = MakeRotateXMatrix(rotate3_.x);
 	rotateMatrixY_ = MakeRotateYMatrix(rotate3_.y);
 	rotateMatrixZ_ = MakeRotateZMatrix(rotate3_.z);

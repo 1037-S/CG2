@@ -57,22 +57,16 @@
     <ClCompile Include="main.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="M4.cpp">
+    <ClCompile Include="Functions\Vector3\Vector3Function.cpp">
       <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="V3M.cpp">
+    <ClCompile Include="Functions\WorldTransform\MakeAffineMatrixFanction.cpp">
       <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="MM.cpp">
+    <ClCompile Include="Functions\Rotate\RotateFunction.cpp">
       <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="RTT.cpp">
-      <Filter>数学関数\ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="WM4.cpp">
-      <Filter>数学関数\ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="WVP.cpp">
+    <ClCompile Include="Functions\WorldTransform\WorldMatrixFunction.cpp">
       <Filter>数学関数\ソースファイル</Filter>
     </ClCompile>
     <ClCompile Include="externals\imgui\imgui.cpp">
@@ -96,78 +90,72 @@
     <ClCompile Include="externals\imgui\imgui_widgets.cpp">
       <Filter>imgui</Filter>
     </ClCompile>
-    <ClCompile Include="Polygon.cpp">
-      <Filter>数学関数\ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="DirectXCommon.cpp">
+    <ClCompile Include="application\base\DirectXCommon.cpp">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClCompile>
-    <ClCompile Include="WinApp.cpp">
+    <ClCompile Include="application\base\WinApp.cpp">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClCompile>
-    <ClCompile Include="StringUtility.cpp">
+    <ClCompile Include="application\base\StringUtility.cpp">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClCompile>
-    <ClCompile Include="CrashDump.cpp">
+    <ClCompile Include="application\base\CrashDump.cpp">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClCompile>
-    <ClCompile Include="Input.cpp">
+    <ClCompile Include="application\engine\io\Input.cpp">
       <Filter>エンジンファイル\Engine\Input</Filter>
     </ClCompile>
-    <ClCompile Include="ImguiManager.cpp">
+    <ClCompile Include="application\imguiManager\ImguiManager.cpp">
       <Filter>エンジンファイル\Engine\ImguiManager</Filter>
     </ClCompile>
-    <ClCompile Include="Audio.cpp">
+    <ClCompile Include="application\engine\audio\Audio.cpp">
       <Filter>エンジンファイル\Engine\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="Object3D.cpp">
+    <ClCompile Include="application\engine\3d\Object3D.cpp">
       <Filter>エンジンファイル\Engine\3D</Filter>
     </ClCompile>
-    <ClCompile Include="Model.cpp">
+    <ClCompile Include="application\engine\3d\Model.cpp">
       <Filter>エンジンファイル\Engine\3D</Filter>
     </ClCompile>
-    <ClCompile Include="Sprite.cpp">
+    <ClCompile Include="application\engine\2d\Sprite.cpp">
       <Filter>エンジンファイル\Engine\2D</Filter>
     </ClCompile>
-    <ClCompile Include="MyGame.cpp">
+    <ClCompile Include="application\MyGame\MyGame.cpp">
       <Filter>エンジンファイル\Application</Filter>
     </ClCompile>
-    <ClCompile Include="Framework.cpp">
+    <ClCompile Include="application\base\Framework.cpp">
       <Filter>エンジンファイル\Application</Filter>
     </ClCompile>
-    <ClCompile Include="RPV2.cpp">
-      <Filter>数学関数\ソースファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="DebugCamera.cpp">
+    <ClCompile Include="application\DebugCamera.cpp">
       <Filter>エンジンファイル</Filter>
     </ClCompile>
-    <ClCompile Include="Logger.cpp">
+    <ClCompile Include="application\engine\io\Logger.cpp">
       <Filter>エンジンファイル\Engine\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="Functions\Matrix4x4\Matrix4x4Function.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Functions\Matrix3x3\Matrix3x3Function.cpp">
+      <Filter>ソース ファイル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Object3d.VS.hlsl" />
-    <FxCompile Include="Object3d.PS.hlsl" />
-    <FxCompile Include="Particle.PS.hlsl" />
-    <FxCompile Include="Particle.VS.hlsl" />
+    <FxCompile Include="resources\shaders\Object3d.VS.hlsl" />
+    <FxCompile Include="resources\shaders\Object3d.PS.hlsl" />
+    <FxCompile Include="resources\shaders\Particle.PS.hlsl" />
+    <FxCompile Include="resources\shaders\Particle.VS.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="M4.h">
+    <ClInclude Include="Functions\Vector3\Vector3Function.h">
       <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="V3M.h">
+    <ClInclude Include="Functions\WorldTransform\MakeAffineMatrixFanction.h">
       <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="MM.h">
+    <ClInclude Include="Functions\Rotate\RotateFunction.h">
       <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
-    <ClInclude Include="RTT.h">
-      <Filter>数学関数\ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="WM4.h">
-      <Filter>数学関数\ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="WVP.h">
+    <ClInclude Include="Functions\WorldTransform\WorldMatrixFunction.h">
       <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="externals\imgui\imconfig.h">
@@ -194,9 +182,6 @@
     <ClInclude Include="externals\imgui\imstb_truetype.h">
       <Filter>imgui</Filter>
     </ClInclude>
-    <ClInclude Include="Polygon.h">
-      <Filter>数学関数\ヘッダーファイル</Filter>
-    </ClInclude>
     <ClInclude Include="Spheres.h">
       <Filter>数学関数\ヘッダーファイル</Filter>
     </ClInclude>
@@ -206,50 +191,53 @@
     <ClInclude Include="ResourceObject.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="RPV2.h">
-      <Filter>数学関数\ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Framework.h">
+    <ClInclude Include="application\base\Framework.h">
       <Filter>エンジンファイル\Application</Filter>
     </ClInclude>
-    <ClInclude Include="MyGame.h">
+    <ClInclude Include="application\MyGame\MyGame.h">
       <Filter>エンジンファイル\Application</Filter>
     </ClInclude>
-    <ClInclude Include="Sprite.h">
+    <ClInclude Include="application\engine\2d\Sprite.h">
       <Filter>エンジンファイル\Engine\2D</Filter>
     </ClInclude>
-    <ClInclude Include="Model.h">
+    <ClInclude Include="application\engine\3d\Model.h">
       <Filter>エンジンファイル\Engine\3D</Filter>
     </ClInclude>
-    <ClInclude Include="Object3D.h">
+    <ClInclude Include="application\engine\3d\Object3D.h">
       <Filter>エンジンファイル\Engine\3D</Filter>
     </ClInclude>
-    <ClInclude Include="Audio.h">
+    <ClInclude Include="application\engine\audio\Audio.h">
       <Filter>エンジンファイル\Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="CrashDump.h">
+    <ClInclude Include="application\base\CrashDump.h">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClInclude>
-    <ClInclude Include="DirectXCommon.h">
+    <ClInclude Include="application\base\DirectXCommon.h">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClInclude>
-    <ClInclude Include="StringUtility.h">
+    <ClInclude Include="application\base\StringUtility.h">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClInclude>
-    <ClInclude Include="WinApp.h">
+    <ClInclude Include="application\base\WinApp.h">
       <Filter>エンジンファイル\Engine\Base</Filter>
     </ClInclude>
-    <ClInclude Include="ImguiManager.h">
+    <ClInclude Include="application\imguiManager\ImguiManager.h">
       <Filter>エンジンファイル\Engine\ImguiManager</Filter>
     </ClInclude>
-    <ClInclude Include="Input.h">
+    <ClInclude Include="application\engine\io\Input.h">
       <Filter>エンジンファイル\Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="DebugCamera.h">
+    <ClInclude Include="application\DebugCamera.h">
       <Filter>エンジンファイル</Filter>
     </ClInclude>
-    <ClInclude Include="Logger.h">
+    <ClInclude Include="application\engine\io\Logger.h">
       <Filter>エンジンファイル\Engine\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Functions\Matrix4x4\Matrix4x4Function.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Functions\Matrix3x3\Matrix3x3Function.h">
+      <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -258,7 +246,7 @@
     </Text>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Object3d.hlsli" />
-    <None Include="Particle.hlsli" />
+    <None Include="resources\shaders\Object3d.hlsli" />
+    <None Include="resources\shaders\Particle.hlsli" />
   </ItemGroup>
 </Project>
