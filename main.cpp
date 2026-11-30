@@ -201,7 +201,7 @@ static LONG WINAPI ExportDump(EXCEPTION_POINTERS* exception) {
 //	Vector3 translate;
 //};
 
-WorldMatrixFunction wm4;
+
 Matrix4x4Function m4;
 MakeAffineMatrixFanction makeMatrix;
 RotateFunction rotareMatrix;
@@ -1403,11 +1403,11 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	//	L"ps_6_0", dxcUtils, dxcCompiler, includeHandler);
 	//assert(pixelShaderBlob != nullptr);
 	// Shaderをコンパイルする
-	Microsoft::WRL::ComPtr<IDxcBlob> vertexShaderBlob = dxCommon->CompileShader(L"Particle.VS.hlsl",
+	Microsoft::WRL::ComPtr<IDxcBlob> vertexShaderBlob = dxCommon->CompileShader(L"resources/shaders/Particle.VS.hlsl",
 		L"vs_6_0");
 	assert(vertexShaderBlob != nullptr);
 
-	Microsoft::WRL::ComPtr<IDxcBlob> pixelShaderBlob = dxCommon->CompileShader(L"Particle.PS.hlsl",
+	Microsoft::WRL::ComPtr<IDxcBlob> pixelShaderBlob = dxCommon->CompileShader(L"resources/shaders/Particle.PS.hlsl",
 		L"ps_6_0");
 	assert(pixelShaderBlob != nullptr);
 
@@ -1757,8 +1757,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 
 
-			Matrix4x4 worldMatrix = wm4.MakeAffineMatrix(transformObject.scale, transformObject.rotate, transformObject.translate);
-			Matrix4x4 cameraMatrix = wm4.MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
+			Matrix4x4 worldMatrix = wvp.MakeAffineMatrix(transformObject.scale, transformObject.rotate, transformObject.translate);
+			Matrix4x4 cameraMatrix = wvp.MakeAffineMatrix(cameraTransform.scale, cameraTransform.rotate, cameraTransform.translate);
 			Matrix4x4 viewMatrix = m4.Inverse(cameraMatrix);
 			Matrix4x4 viewProjectionMatrix = debugCamera.GetViewProjectionMatrix();
 			// wvpMatrixを作る
@@ -1767,9 +1767,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			wvpData->World = worldMatrix;
 
 			// sprite用のWorldViewProjectionMatrixを作る
-			Matrix4x4 worldMatrixSprite = wm4.MakeAffineMatrix(transformSprite.scale, transformSprite.rotate, transformSprite.translate);
+			Matrix4x4 worldMatrixSprite = wvp.MakeAffineMatrix(transformSprite.scale, transformSprite.rotate, transformSprite.translate);
 			Matrix4x4 viewMatrixSprite = m4.Inverse(cameraMatrix);
-			Matrix4x4 ProjectionMatrixSprite = wm4.MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::kClientWidth), float(WinApp::kClientHeight), 0.1f, 100.0f);
+			Matrix4x4 ProjectionMatrixSprite = wvp.MakeOrthographicMatrix(0.0f, 0.0f, float(WinApp::kClientWidth), float(WinApp::kClientHeight), 0.1f, 100.0f);
 			// wvpMatrixを作る
 			Matrix4x4 worldViewProjectionMatrixSprite = m4.Multiply(worldMatrixSprite, m4.Multiply(viewMatrixSprite, ProjectionMatrixSprite));
 			transformationMatrixDataSprite->WVP = worldViewProjectionMatrixSprite;
@@ -1787,7 +1787,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 			for (uint32_t index = 0; index < kNumInstance; ++index)
 			{
 				Matrix4x4 worldMatrix =
-					wm4.MakeAffineMatrix(
+					wvp.MakeAffineMatrix(
 						transforms[index].scale,
 						transforms[index].rotate,
 						transforms[index].translate);
